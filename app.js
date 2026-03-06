@@ -1,36 +1,41 @@
 // Your OpenWeatherMap API Key
-const API_KEY = '1691327e4acc9a6624582bd5e593bd01';  // Replace with your actual API key
+const API_KEY = '1691327e4acc9a6624582bd5e593bd01';
 const API_URL = 'https://api.openweathermap.org/data/2.5/weather';
 
-// Function to fetch weather data
-function getWeather(city) {
+// Function to fetch weather data using async/await
+async function getWeather(city) {
+
     // Build the complete URL
     const url = `${API_URL}?q=${city}&appid=${API_KEY}&units=metric`;
-    
-    // Make API call using Axios
-    axios.get(url)
-        .then(function(response) {
-            // Success! We got the data
-            console.log('Weather Data:', response.data);
-            displayWeather(response.data);
-        })
-        .catch(function(error) {
-            // Something went wrong
-            console.error('Error fetching weather:', error);
-            document.getElementById('weather-display').innerHTML = 
-                '<p class="loading">Could not fetch weather data. Please try again.</p>';
-        });
+
+    try {
+        // Use await with axios
+        const response = await axios.get(url);
+
+        // Log response for debugging
+        console.log('Weather Data:', response.data);
+
+        // Call displayWeather
+        displayWeather(response.data);
+
+    } catch (error) {
+        // Handle error
+        console.error('Error fetching weather:', error);
+        showError();
+    }
 }
 
 // Function to display weather data
 function displayWeather(data) {
-    // Extract the data we need
+
+    // Extract required data
     const cityName = data.name;
     const temperature = Math.round(data.main.temp);
     const description = data.weather[0].description;
     const icon = data.weather[0].icon;
+
     const iconUrl = `https://openweathermap.org/img/wn/${icon}@2x.png`;
-    
+
     // Create HTML to display
     const weatherHTML = `
         <div class="weather-info">
@@ -40,9 +45,15 @@ function displayWeather(data) {
             <p class="description">${description}</p>
         </div>
     `;
-    
-    // Put it on the page
+
+    // Display on page
     document.getElementById('weather-display').innerHTML = weatherHTML;
+}
+
+// Function to show error message
+function showError() {
+    document.getElementById('weather-display').innerHTML =
+        '<p class="loading">Could not fetch weather data. Please try again.</p>';
 }
 
 // Call the function when page loads

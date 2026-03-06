@@ -36,6 +36,44 @@ h1 {
     font-size: 1rem;
 }
 
+/* Search Section */
+.search-section {
+    margin-bottom: 30px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* City Input */
+#city-input {
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: 2px solid #ddd;
+    flex: 1;
+    font-size: 1rem;
+    outline: none;
+}
+
+#city-input:focus {
+    border-color: #667eea;
+}
+
+/* Search Button */
+#search-btn {
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+#search-btn:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
 #weather-display {
     margin-top: 30px;
 }
