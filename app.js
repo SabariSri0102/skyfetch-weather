@@ -1,7 +1,7 @@
 // WeatherApp Constructor
 function WeatherApp() {
 
-    this.API_KEY = "1691327e4acc9a6624582bd5e593bd01";
+    this.API_KEY = "2378f849e1bb2e855df5cf03cb8defc5";
     this.BASE_URL = "https://api.openweathermap.org/data/2.5/weather";
     this.FORECAST_URL = "https://api.openweathermap.org/data/2.5/forecast";
 
